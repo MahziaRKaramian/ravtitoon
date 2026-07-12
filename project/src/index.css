@@ -1,0 +1,71 @@
+@import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --m-3black: rgba(0, 0, 0, 1);
+  --m-3syslightoutline: rgba(224, 224, 224, 1);
+  --m-3syslightprimary: rgba(255, 211, 0, 1);
+  --m-3syslightscrim: rgba(0, 0, 0, 1);
+  --m-3syslightshadow: rgba(0, 0, 0, 1);
+  --m-3syslightsurface: rgba(255, 255, 255, 1);
+  --m-3white: rgba(255, 255, 255, 1);
+  --m3-body-large-font-family: "Vazirmatn", Helvetica;
+  --m3-body-large-font-size: 16px;
+  --m3-body-large-font-style: normal;
+  --m3-body-large-font-weight: 400;
+  --m3-body-large-line-height: 24px;
+  --m3-body-small-font-family: "Vazirmatn", Helvetica;
+  --m3-body-small-font-size: 12px;
+  --m3-body-small-font-style: normal;
+  --m3-body-small-font-weight: 400;
+  --m3-body-small-line-height: 16px;
+  --m3-label-small-font-family: "Vazirmatn", Helvetica;
+  --m3-label-small-font-size: 11px;
+  --m3-label-small-font-style: normal;
+  --m3-label-small-font-weight: 500;
+  --m3-label-small-line-height: 16px;
+  --m3-title-large-font-family: "Vazirmatn", Helvetica;
+  --m3-title-large-font-size: 22px;
+  --m3-title-large-font-style: normal;
+  --m3-title-large-font-weight: 500;
+  --m3-title-large-line-height: 28px;
+  --m3-title-medium-font-family: "Vazirmatn", Helvetica;
+  --m3-title-medium-font-size: 16px;
+  --m3-title-medium-font-style: normal;
+  --m3-title-medium-font-weight: 500;
+  --m3-title-medium-line-height: 24px;
+  --m3syslighton-primary: rgba(0, 0, 0, 1);
+  --m3syslighton-surface: rgba(26, 26, 26, 1);
+  --m3syslighton-surface-variant: rgba(74, 74, 74, 1);
+  --m3syslightoutline-variant: rgba(185, 185, 185, 1);
+
+  --background: 0 0% 100%;
+  --foreground: 222.2 47.4% 11.2%;
+  --muted: 210 40% 96.1%;
+  --muted-foreground: 215.4 16.3% 46.9%;
+  --border: 214.3 31.8% 91.4%;
+  --input: 214.3 31.8% 91.4%;
+  --card: transparent;
+  --card-foreground: 222.2 47.4% 11.2%;
+  --primary: 222.2 47.4% 11.2%;
+  --primary-foreground: 210 40% 98%;
+  --secondary: 210 40% 96.1%;
+  --secondary-foreground: 222.2 47.4% 11.2%;
+  --accent: 210 40% 96.1%;
+  --accent-foreground: 222.2 47.4% 11.2%;
+  --ring: 215 20.2% 65.1%;
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Vazirmatn", Helvetica, sans-serif;
+  }
+}
