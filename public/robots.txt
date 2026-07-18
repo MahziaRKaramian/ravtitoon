@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ravitoon.ir/sitemap.xml
+Sitemap: https://ravitton.ir/sitemap.xml

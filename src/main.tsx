@@ -1,10 +1,34 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import App from './App.tsx';
+import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import { HelmetProvider } from 'react-helmet-async';
+import Layout from './App.tsx';
+import Home from './pages/Home.tsx';
+import About from './pages/About.tsx';
+import Blog from './pages/Blog.tsx';
+import FAQ from './pages/FAQ.tsx';
+import Download from './pages/Download.tsx';
+import Contact from './pages/Contact.tsx';
 import './index.css';
+
+const router = createBrowserRouter([
+  {
+    element: <Layout />,
+    children: [
+      { path: '/', element: <Home /> },
+      { path: '/about', element: <About /> },
+      { path: '/blog', element: <Blog /> },
+      { path: '/faq', element: <FAQ /> },
+      { path: '/download', element: <Download /> },
+      { path: '/contact', element: <Contact /> },
+    ],
+  },
+]);
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <HelmetProvider>
+      <RouterProvider router={router} />
+    </HelmetProvider>
   </StrictMode>
 );
