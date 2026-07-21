@@ -13,11 +13,10 @@ import { ToggleGroup, ToggleGroupItem } from "../components/ui/toggle-group";
 import { Helmet } from "react-helmet-async";
 
 const navItems = [
-  { label: "خانه", href: "/" },
-  { label: "ناشران", href: "/#publisher" },
-  { label: "سپنتا", href: "/#sepanta" },
-  { label: "درباره ما", href: "/about" },
-  { label: "تماس با ما", href: "/contact" },
+  { label: "خانه", href: "#" },
+  { label: "ناشران", href: "#publisher" },
+  { label: "سپنتا", href: "#sepanta" },
+  { label: "درباره ما", href: "#footer" },
 ];
 
 const storeBadgesHero = [
@@ -113,7 +112,7 @@ export default function Home() {
             </nav>
             <Button className="h-auto rounded-md bg-[#FFD300] px-3 py-2 text-[10px] font-medium text-black hover:bg-[#FFD300]/90 md:px-4 md:py-2 md:text-xs lg:px-5 lg:py-3 lg:text-sm">
               <span>دانلود راویتون</span>
-              <img className="h-3.5 w-3.5 mr-1 md:h-4 md:w-4 lg:h-5 lg:w-5 lg:mr-2" alt="Icon" src="/download-1.svg" />
+              <img className="h-3.5 w-3.5 mr-1 md:h-4 md:w-4 lg:h-5 lg:w-5 lg:mr-2" alt="Download Ravitoon" src="/download-1.svg" />
             </Button>
           </div>
 
@@ -121,9 +120,7 @@ export default function Home() {
           <section className="relative -mt-[18px] flex flex-col items-center gap-3 md:-mt-[2px] md:flex-row md:items-center md:justify-between md:gap-6 lg:mt-[46px] lg:gap-8">
             <div className="relative z-10 w-full shrink-0 max-w-full md:max-w-[400px] lg:max-w-[600px] md:-mt-[50px] overflow-x-hidden order-2 md:order-1">
               <h1 className="text-right font-['Vazirmatn',Helvetica] text-[22px] font-black leading-[1.2] text-black md:text-[46px] lg:text-[58px]">
-                داستان‌ها فقط خونده نمی‌شن،
-                <br />
-                انتخاب می‌شن.
+                راویتون؛ شبکه اجتماعی محتوایی
               </h1>
               <div className="mt-4 flex justify-end w-full md:mt-6">
                 <div className="flex shrink-0 items-center gap-2 md:gap-3 md:translate-x-[94px] scale-[0.9] max-md:w-full max-md:justify-between">
@@ -266,11 +263,11 @@ export default function Home() {
                 </form>
                 <div className="mt-4 grid grid-cols-1 gap-3 md:mt-5 md:grid-cols-2 md:gap-3 lg:mt-6 lg:gap-4 max-md:w-full max-md:mt-8">
                   <Button className="h-full w-full rounded-md bg-[#FFD300] px-4 py-2 text-[10px] font-medium text-black hover:bg-[#FFD300]/90 md:px-5 md:py-2 md:text-xs lg:px-6 lg:py-3 lg:text-sm">
-                    <img className="h-4 w-4 ml-1 md:h-5 md:w-5 md:ml-2" alt="Icon" src="/send.svg" />
+                    <img className="h-4 w-4 ml-1 md:h-5 md:w-5 md:ml-2" alt="Send request" src="/send.svg" />
                     <span>ارسال درخواست</span>
                   </Button>
                   <Button className="h-full w-full rounded-md bg-black px-4 py-2 text-[10px] font-medium text-white hover:bg-black/90 md:px-5 md:py-2 md:text-xs lg:px-6 lg:py-3 lg:text-sm">
-                    <img className="h-4 w-4 ml-1 md:h-5 md:w-5 md:ml-2" alt="Icon" src="/download-2-icon.svg" />
+                    <img className="h-4 w-4 ml-1 md:h-5 md:w-5 md:ml-2" alt="Download catalog" src="/download-2-icon.svg" />
                     <span>دانلود کاتالوگ ناشران</span>
                   </Button>
                 </div>
@@ -280,7 +277,7 @@ export default function Home() {
         </section>
       </div>
 
-      <style>{`@keyframes slideInRight { 0% { transform: translateX(80px); } 100% { transform: translateX(0); } } @keyframes slideInLeft { 0% { transform: translateX(-80px); } 100% { transform: translateX(0); } } .anim-right { animation: slideInRight 0.3s ease-out; } .anim-left { animation: slideInLeft 0.3s ease-out; }`}</style>
+
       {/* Sepanta Character Showcase */}
       <section id="sepanta" className="bg-black pt-32 pb-8 md:pt-40 md:pb-10 lg:pt-52 lg:pb-12 overflow-x-hidden">
         <div className="mx-auto max-w-[1440px] px-4 md:px-8 lg:px-16">
@@ -436,11 +433,14 @@ export default function Home() {
               <CardContent className="p-4 md:p-5 lg:p-6">
                 <p className="font-['Vazirmatn',Helvetica] text-[12px] font-bold leading-6 text-white text-center md:text-[14px] md:leading-7 lg:text-[16px] lg:leading-8">
                   همه‌چیز با یک سؤال ساده شروع شد؛ چرا خواندن داستان‌های جذاب باید سخت، پراکنده و محدود باشد؟
-                  <br /><br />
+                </p>
+                <p className="font-['Vazirmatn',Helvetica] text-[12px] font-bold leading-6 text-white text-center md:text-[14px] md:leading-7 lg:text-[16px] lg:leading-8 mt-4">
                   ما راویتون را ساختیم تا هر کسی بتواند به دنیایی از داستان‌ها، کمیک‌ها، رمان‌های تصویری و کتاب‌های تعاملی دسترسی داشته باشد؛ جایی که کشف آثار جدید، مطالعه و حتی انتشار داستان، ساده و لذت‌بخش باشد.
-                  <br /><br />
+                </p>
+                <p className="font-['Vazirmatn',Helvetica] text-[12px] font-bold leading-6 text-white text-center md:text-[14px] md:leading-7 lg:text-[16px] lg:leading-8 mt-4">
                   امروز راویتون فقط یک کتاب‌خوان نیست؛ جامعه‌ای از خوانندگان، نویسندگان، تصویرگران و ناشرانی است که کنار هم آینده‌ی روایت را می‌سازند. ما باور داریم هر داستانی ارزش شنیده شدن دارد و فناوری، به‌ویژه هوش مصنوعی، می‌تواند این مسیر را سریع‌تر، هوشمندتر و جذاب‌تر کند.
-                  <br /><br />
+                </p>
+                <p className="font-['Vazirmatn',Helvetica] text-[12px] font-bold leading-6 text-white text-center md:text-[14px] md:leading-7 lg:text-[16px] lg:leading-8 mt-4">
                   راویتون؛ جایی که هر روایت، زندگی تازه‌ای پیدا می‌کند.
                 </p>
               </CardContent>
