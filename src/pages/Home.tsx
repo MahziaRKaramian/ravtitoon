@@ -11,6 +11,8 @@ import { Input } from "../components/ui/input";
 import { Separator } from "../components/ui/separator";
 import { ToggleGroup, ToggleGroupItem } from "../components/ui/toggle-group";
 import { Helmet } from "react-helmet-async";
+import { Link } from "react-router-dom";
+import { saveSubmission } from "../lib/submissions";
 
 const navItems = [
   { label: "خانه", href: "#" },
@@ -49,21 +51,21 @@ const socialPlatforms = [
 ];
 
 const faqTabs = [
-  "راویتون چیست؟",
-  "استفاده از راویتون رایگان است؟",
-  "چطور اثرم را منتشر کنم؟",
-  "اطلاعات من امن است؟",
+  "داستین چیست؟",
+  "استفاده از داستین رایگان است؟",
+  "چطور پستم را در داستین منتشر کنم؟",
+  "آیا اطلاعات من در داستین امن است؟",
   "چطور با پشتیبانی ارتباط بگیرم؟",
-  "چرا راویتون را انتخاب کنم؟",
+  "چرا داستین را انتخاب کنم؟",
 ];
 
 const faqContent = [
-  "راویتون یک پلتفرم هوشمند برای مطالعه، کشف و انتشار داستان، کمیک، رمان تصویری و کتاب‌های تعاملی است. اینجا هم می‌توانید از خواندن آثار لذت ببرید و هم محتوای خودتان را با دیگران به اشتراک بگذارید.",
-  "بله. ثبت‌نام و استفاده از بسیاری از امکانات راویتون رایگان است. برخی آثار و قابلیت‌های ویژه از طریق خرید یا کیف پول رویا در دسترس قرار می‌گیرند.",
-  "اگر نویسنده، تصویرگر یا ناشر هستید، می‌توانید پس از ایجاد حساب کاربری، آثار خود را برای انتشار در راویتون ثبت کنید و آن‌ها را در اختیار هزاران مخاطب قرار دهید.",
-  "حفظ امنیت و حریم خصوصی کاربران یکی از اولویت‌های اصلی راویتون است. اطلاعات حساب شما با استفاده از استانداردهای امنیتی مناسب محافظت می‌شود و بدون اجازه در اختیار شخص دیگری قرار نخواهد گرفت.",
-  "در صورت بروز هرگونه مشکل یا داشتن سؤال، می‌توانید از طریق بخش پشتیبانی داخل راویتون با تیم ما در ارتباط باشید. تلاش می‌کنیم در کوتاه‌ترین زمان ممکن پاسخگوی شما باشیم.",
-  "راویتون فقط یک اپلیکیشن کتاب‌خوان نیست. با ترکیب محتوای متنوع، امکانات انتشار آثار، پیشنهادهای هوشمند و قابلیت‌های مبتنی بر هوش مصنوعی، تجربه‌ای تعاملی و متفاوت از دنیای داستان و مطالعه را ارائه می‌دهد.",
+  "داستین یک اکوسیستم و پلتفرم تعاملی برای نسل جدید داستان‌گوها و داستان‌خوان‌هاست؛ جایی برای کشف، مطالعه و انتشار داستان‌ها، رمان‌های تصویری و کتاب‌های تعاملی. در داستین فقط خواننده نیستید، بلکه بخشی از یک کامیونیتی زنده هستید.",
+  "بله، ثبت‌نام و دسترسی به بخش بزرگی از دنیای داستین کاملاً رایگان است (Freemium). البته برای خواندن برخی آثار ویژه (پریمیوم) یا حمایت مستقیم از نویسنده‌های محبوبتان، می‌توانید از «کیف پول رویا» استفاده کنید.",
+  "در داستین، هر کسی می‌تواند یک خالق باشد. اگر فکر می‌کنی که داستان‌های جالبی تعریف می‌کنی، کافیست حساب کاربری بسازید و پستت را منتشر کنید. الگوریتم‌ها و کامیونیتی داستین به شما کمک می‌کنند تا اثرتان به دست هزاران مخاطب مشتاق برسد و دیده شوید.",
+  "حفظ حریم خصوصی شما خط قرمز ماست. تمام اطلاعات حساب کاربری و داده‌های شما با استانداردهای امنیتی بالا محافظت شده و به هیچ‌وجه در اختیار شخص ثالثی قرار نمی‌گیرد.",
+  "تیم ما همیشه اینجاست تا صدای شما را بشنود. در صورت بروز هرگونه مشکل یا داشتن سؤال، کافیست از طریق بخش پشتیبانی داخل اپلیکیشن به ما پیام بدهید. در سریع‌ترین زمان ممکن کنارتان هستیم.",
+  "چون داستین فقط یک اپلیکیشن کتاب‌خوان نیست! با داستین، شما وارد یک فضای تعاملی می‌شوید؛ از ابزارهای مبتنی بر هوش مصنوعی برای بهبود تجربه خواندن و نوشتن استفاده می‌کنید و با خواننده‌ها و نویسنده‌های دیگر در ارتباط هستید. اینجا محلی برای زندگی کردن داستان‌هاست.",
 ];
 
 const footerColumns = [
@@ -87,18 +89,38 @@ export default function Home() {
   const [activeCharacter, setActiveCharacter] = useState(0);
   const [animKey, setAnimKey] = useState(0);
   const [publisherFieldsValues, setPublisherFieldsValues] = useState<Record<string, string>>({});
+  const [formMessage, setFormMessage] = useState("");
   const slideDir = useRef<"right" | "left">("right");
+
+  async function handleSendRequest() {
+    const res = await saveSubmission({
+      name: publisherFieldsValues["نام و نام خانوادگی"] ?? "",
+      company: publisherFieldsValues["نام نشر / نام شرکت"] ?? "",
+      phone: publisherFieldsValues["شماره تماس"] ?? "",
+      platform: socialPlatform,
+      platform_username: socialUsername,
+    });
+    if (!res.ok) {
+      setFormMessage("خطا در ارسال: " + res.error);
+      return;
+    }
+    setFormMessage("درخواست شما با موفقیت ثبت شد!");
+    setPublisherFieldsValues({});
+    setSocialPlatform("");
+    setSocialUsername("");
+  }
+
   return (
     <>
       <Helmet>
-        <title>راویتون - پلتفرم انتشار و خواندن داستان، کمیک و گرافیک ناول</title>
-        <meta name="description" content="راویتون پلتفرمی برای انتشار و خواندن داستان، کمیک، گرافیک ناول و وب‌ناول. جامعه‌ای از نویسندگان و خوانندگان فارسی‌زبان." />
+        <title>داستین - پلتفرم انتشار و خواندن داستان، کمیک و گرافیک ناول</title>
+        <meta name="description" content="داستین پلتفرمی برای انتشار و خواندن داستان، کمیک، گرافیک ناول و وب‌ناول. جامعه‌ای از نویسندگان و خوانندگان فارسی‌زبان." />
       </Helmet>
       <div className="mx-auto flex min-h-screen w-full max-w-[1440px] flex-col bg-white text-black overflow-x-hidden">
         {/* Header */}
         <header className="relative px-4 pt-4 md:px-8 md:pt-6 lg:px-16 lg:pt-8">
           <div className="flex items-center justify-between gap-2">
-            <img className="h-10 w-auto md:h-14 lg:h-[80px]" alt="Ravitoon Logo" src="/logo-fa-2.svg" />
+            <img className="h-7 w-auto md:h-[39px] lg:h-14" alt="Dustin Logo" src="/dustin-typo-black.png" />
             <nav className="hidden items-center gap-4 md:flex md:gap-4 lg:gap-6">
               {navItems.map((item) => (
                 <a
@@ -111,8 +133,8 @@ export default function Home() {
               ))}
             </nav>
             <Button className="h-auto rounded-md bg-[#FFD300] px-3 py-2 text-[10px] font-medium text-black hover:bg-[#FFD300]/90 md:px-4 md:py-2 md:text-xs lg:px-5 lg:py-3 lg:text-sm">
-              <span>دانلود راویتون</span>
-              <img className="h-3.5 w-3.5 mr-1 md:h-4 md:w-4 lg:h-5 lg:w-5 lg:mr-2" alt="Download Ravitoon" src="/download-1.svg" />
+              <span>دانلود داستین</span>
+              <img className="h-3.5 w-3.5 mr-1 md:h-4 md:w-4 lg:h-5 lg:w-5 lg:mr-2" alt="Download Dustin" src="/download-1.svg" />
             </Button>
           </div>
 
@@ -120,7 +142,9 @@ export default function Home() {
           <section className="relative -mt-[18px] flex flex-col items-center gap-3 md:-mt-[2px] md:flex-row md:items-center md:justify-between md:gap-6 lg:mt-[46px] lg:gap-8">
             <div className="relative z-10 w-full shrink-0 max-w-full md:max-w-[400px] lg:max-w-[600px] md:-mt-[50px] overflow-x-hidden order-2 md:order-1">
               <h1 className="text-right font-['Vazirmatn',Helvetica] text-[22px] font-black leading-[1.2] text-black md:text-[46px] lg:text-[58px]">
-                راویتون؛ شبکه اجتماعی محتوایی
+                داستین
+                <br />
+                شبکه اجتماعی محتوایی
               </h1>
               <div className="mt-4 flex justify-end w-full md:mt-6">
                 <div className="flex shrink-0 items-center gap-2 md:gap-3 md:translate-x-[94px] scale-[0.9] max-md:w-full max-md:justify-between">
@@ -186,7 +210,7 @@ export default function Home() {
               <div className="w-full text-right md:max-w-[550px] lg:max-w-[700px] max-md:mr-0 md:mr-[30px] max-md:flex max-md:flex-col max-md:items-center max-md:text-center">
                 <div className="max-md:-translate-y-[30px] md:-translate-y-[20px]">
                 <h2 className="font-['Vazirmatn',Helvetica] text-xl font-black leading-normal text-black md:text-2xl lg:text-[36px]">
-                  با راویتون منتشر کن!
+                  با داستین منتشر کن!
                 </h2>
                 <p className="mt-1 font-['Vazirmatn',Helvetica] text-[10px] font-medium leading-5 text-black md:text-xs md:leading-6 lg:text-sm lg:leading-6">
                   کمیک، گرافیک ناول، وب ناول یا کتاب‌هات رو به جامعه ایی برسون که واقعا دنبال خوندنه
@@ -262,15 +286,22 @@ export default function Home() {
                   })}
                 </form>
                 <div className="mt-4 grid grid-cols-1 gap-3 md:mt-5 md:grid-cols-2 md:gap-3 lg:mt-6 lg:gap-4 max-md:w-full max-md:mt-8">
-                  <Button className="h-full w-full rounded-md bg-[#FFD300] px-4 py-2 text-[10px] font-medium text-black hover:bg-[#FFD300]/90 md:px-5 md:py-2 md:text-xs lg:px-6 lg:py-3 lg:text-sm">
-                    <img className="h-4 w-4 ml-1 md:h-5 md:w-5 md:ml-2" alt="Send request" src="/send.svg" />
-                    <span>ارسال درخواست</span>
-                  </Button>
-                  <Button className="h-full w-full rounded-md bg-black px-4 py-2 text-[10px] font-medium text-white hover:bg-black/90 md:px-5 md:py-2 md:text-xs lg:px-6 lg:py-3 lg:text-sm">
-                    <img className="h-4 w-4 ml-1 md:h-5 md:w-5 md:ml-2" alt="Download catalog" src="/download-2-icon.svg" />
-                    <span>دانلود کاتالوگ ناشران</span>
+<Button onClick={handleSendRequest} className="h-full w-full rounded-md bg-[#FFD300] px-4 py-2 text-[10px] font-medium text-black hover:bg-[#FFD300]/90 md:px-5 md:py-2 md:text-xs lg:px-6 lg:py-3 lg:text-sm">
+                      <img className="h-4 w-4 ml-1 md:h-5 md:w-5 md:ml-2" alt="Send request" src="/send.svg" />
+                      <span>ارسال درخواست</span>
+                    </Button>
+                  <Button asChild className="h-full w-full rounded-md bg-black px-4 py-2 text-[10px] font-medium text-white hover:bg-black/90 md:px-5 md:py-2 md:text-xs lg:px-6 lg:py-3 lg:text-sm">
+                    <a href="/کاتالوگ%20ناشران%20داستین.pdf" download="کاتالوگ ناشران داستین.pdf">
+                      <img className="h-4 w-4 ml-1 md:h-5 md:w-5 md:ml-2" alt="Download catalog" src="/download-2-icon.svg" />
+                      <span>دانلود کاتالوگ ناشران</span>
+                    </a>
                   </Button>
                 </div>
+                {formMessage && (
+                  <p className="mt-3 text-center text-[11px] font-medium leading-5 text-black md:text-xs">
+                    {formMessage}
+                  </p>
+                )}
               </div>
             </div>
           </div>
@@ -287,7 +318,7 @@ export default function Home() {
                 سپنتا
               </h2>
               <p className="font-['Vazirmatn',Helvetica] text-xs font-medium leading-normal text-white md:text-sm lg:text-base">
-                سپنتا رو از راویتون دنبال کن
+                سپنتا رو از داستین دنبال کن
               </p>
             </div>
             <div className="flex w-full items-center justify-center gap-5 md:gap-6 lg:gap-8">
@@ -415,33 +446,31 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Ravitoon Story */}
+        {/* Dustin Story */}
         <section className="mt-8 pb-8 md:mt-10 md:pb-10 lg:pb-12">
-          <div className="text-center ml-[5px] md:mr-[395px]">
-            <div className="translate-y-0 md:translate-y-[140px]">
-              <h2 className="font-['Vazirmatn',Helvetica] text-xl font-black leading-normal text-black md:text-2xl lg:text-[36px]">
-              داستان راویتون
+          <div className="text-center relative md:top-[120px] md:translate-x-[-180px]">
+            <h2 className="font-['Vazirmatn',Helvetica] text-xl font-black leading-normal text-black md:text-2xl lg:text-[36px]">
+              درباره داستین
             </h2>
             <p className="mt-[5px] font-['Vazirmatn',Helvetica] text-xs font-medium leading-normal text-black md:text-sm lg:text-base">
-              راویتون از کجا اومده به کجا میره
+              همه‌چیز درباره داستین
             </p>
-            </div>
           </div>
           <div className="mt-6 flex flex-col items-center gap-4 md:mt-8 md:grid md:grid-cols-[345px_1fr] md:gap-5 lg:grid-cols-[483px_855px] lg:gap-6 lg:items-end">
-            <img className="hidden md:block h-auto w-[276px] object-contain md:w-[345px] lg:w-[483px] lg:relative lg:top-[-70px]" alt="Story illustration" src="/ravi.png" />
+            <img className="hidden md:block h-auto w-[260px] object-contain md:w-[325px] lg:w-[456px] lg:relative lg:top-[-70px]" alt="Story illustration" src="/ravi.png" />
             <Card className="relative w-full rounded-xl border-[3px] border-white bg-black shadow-[0_0_0_2px_#000] md:border-[3px] lg:top-[-120px] lg:left-[70px] lg:border-[4px] lg:shadow-[0_0_0_3px_#000]">
               <CardContent className="p-4 md:p-5 lg:p-6">
                 <p className="font-['Vazirmatn',Helvetica] text-[12px] font-bold leading-6 text-white text-center md:text-[14px] md:leading-7 lg:text-[16px] lg:leading-8">
-                  همه‌چیز با یک سؤال ساده شروع شد؛ چرا خواندن داستان‌های جذاب باید سخت، پراکنده و محدود باشد؟
+                  همه‌چیز با یک نیاز ساده شروع شد؛ چرا تو دنیای امروز، کشف و خوندن داستان‌های جذاب نباید به اندازه اسکرول کردن تو شبکه‌های اجتماعی راحت و هیجان‌انگیز باشه؟
                 </p>
                 <p className="font-['Vazirmatn',Helvetica] text-[12px] font-bold leading-6 text-white text-center md:text-[14px] md:leading-7 lg:text-[16px] lg:leading-8 mt-4">
-                  ما راویتون را ساختیم تا هر کسی بتواند به دنیایی از داستان‌ها، کمیک‌ها، رمان‌های تصویری و کتاب‌های تعاملی دسترسی داشته باشد؛ جایی که کشف آثار جدید، مطالعه و حتی انتشار داستان، ساده و لذت‌بخش باشد.
+                  ما «داستین» را فقط برای مطالعه نساختیم؛ داستین یک اپلیکیشن زنده برای داستان‌گوهاست. اپلیکیشنی یکپارچه که در آن دسترسی به دنیای بی‌نهایتی از داستان‌های جذابی که بقیه نوشتن، رمان‌های تصویری و کتاب‌ها، ساده و لذت‌بخش است.
                 </p>
                 <p className="font-['Vazirmatn',Helvetica] text-[12px] font-bold leading-6 text-white text-center md:text-[14px] md:leading-7 lg:text-[16px] lg:leading-8 mt-4">
-                  امروز راویتون فقط یک کتاب‌خوان نیست؛ جامعه‌ای از خوانندگان، نویسندگان، تصویرگران و ناشرانی است که کنار هم آینده‌ی روایت را می‌سازند. ما باور داریم هر داستانی ارزش شنیده شدن دارد و فناوری، به‌ویژه هوش مصنوعی، می‌تواند این مسیر را سریع‌تر، هوشمندتر و جذاب‌تر کند.
+                  امروز داستین صرفاً یک اپلیکیشن کتاب‌خوان نیست؛ یک کامیونیتی (جامعه) از خوانندگان، نویسندگان، تصویرگران و ناشرانی است که کنار هم آینده‌ی داستان را می‌سازند. ما باور داریم صدای هر خلاقی ارزش شنیده شدن دارد و تکنولوژی — به‌ویژه هوش مصنوعی — اینجاست تا مسیر خلق داستانت را سریع‌تر، هوشمندتر و جذاب‌تر کند.
                 </p>
                 <p className="font-['Vazirmatn',Helvetica] text-[12px] font-bold leading-6 text-white text-center md:text-[14px] md:leading-7 lg:text-[16px] lg:leading-8 mt-4">
-                  راویتون؛ جایی که هر روایت، زندگی تازه‌ای پیدا می‌کند.
+                  داستین؛ جایی که داستان‌ها، زندگی می‌شوند.
                 </p>
               </CardContent>
             </Card>
@@ -452,14 +481,8 @@ export default function Home() {
       {/* Footer */}
       <footer id="footer" className="bg-black py-8 md:py-10 lg:py-12">
         <div className="mx-auto max-w-[1440px] px-4 text-white md:px-8 lg:px-16">
-          <div className="flex flex-col md:flex-row md:items-start md:justify-between max-md:items-center">
-            <div className="hidden md:flex items-center gap-4">
-              <img className="h-10 w-auto md:h-14 lg:h-[80px]" alt="Enamad" src="/logo-fa.svg" />
-              <a referrerPolicy="origin" target="_blank" href="https://trustseal.enamad.ir/?id=724019&Code=UAVCoEDo85aZ0M7jYaKxEwzW2u8EAYoU"><img referrerPolicy="origin" className="h-10 w-auto md:h-14 lg:h-[80px]" alt="Enamad Seal" src="https://trustseal.enamad.ir/logo.aspx?id=724019&Code=UAVCoEDo85aZ0M7jYaKxEwzW2u8EAYoU" /></a>
-            </div>
-            <img className="h-16 w-auto md:h-[73px] lg:h-[104px] -translate-y-[30px] max-md:-translate-y-[30px]" alt="Ravitoon Logo" src="/logo-en.svg" />
-          </div>
-          <div className="mt-4 max-md:flex max-md:flex-row max-md:items-center max-md:justify-center max-md:gap-2 md:inline-flex md:flex-col md:items-center md:gap-1 md:mt-4 md:gap-1.5 md:-translate-x-[1050px] max-md:-translate-y-[35px] md:-translate-y-[20px]">
+          <div className="mt-4 max-md:flex max-md:flex-row max-md:flex-wrap max-md:items-center max-md:justify-center max-md:gap-2 md:inline-flex md:flex-col md:items-center md:gap-1 md:mt-4 md:gap-1.5 md:-translate-x-[1050px] max-md:-translate-y-[35px] md:-translate-y-[20px]">
+            <a referrerPolicy="origin" target="_blank" href="https://trustseal.enamad.ir/?id=724019&Code=UAVCoEDo85aZ0M7jYaKxEwzW2u8EAYoU" className="max-md:w-full max-md:flex max-md:justify-center"><img referrerPolicy="origin" className="h-10 w-auto md:h-14 lg:h-[80px]" alt="Enamad Seal" src="https://trustseal.enamad.ir/logo.aspx?id=724019&Code=UAVCoEDo85aZ0M7jYaKxEwzW2u8EAYoU" /></a>
             <a href="#" target="_blank" rel="noopener noreferrer"><img className="max-md:h-7 md:h-5 w-auto rounded border border-solid border-[#888888] object-contain md:h-6 lg:h-auto" alt="App Store" src="/13.png" /></a>
             <div className="flex items-center gap-2 md:gap-3">
               <a href="https://cafebazaar.ir/app/net.dadehgostar.ravitoon" target="_blank" rel="noopener noreferrer"><img className="max-md:h-7 md:h-5 w-auto rounded border border-solid border-[#888888] object-contain md:h-6 lg:h-auto" alt="Google Play" src="/14.png" /></a>
@@ -473,8 +496,8 @@ export default function Home() {
           </div>
           <div className="mt-10 flex flex-row items-center max-md:justify-center justify-start gap-4 md:gap-4 max-md:-translate-y-[20px] md:-translate-x-[1065px]">
             <div className="flex items-center gap-2">
-              <a href="mailto:info@ravitoon.ir" rel="noopener noreferrer" className="text-sm font-medium leading-normal text-white underline md:text-base lg:text-lg">
-                info@ravitoon.ir
+              <a href="mailto:info@daasteen.com" rel="noopener noreferrer" className="text-sm font-medium leading-normal text-white underline md:text-base lg:text-lg">
+                info@daasteen.com
               </a>
               <MailIcon className="h-5 w-5 md:h-6 md:w-6 lg:h-7 lg:w-7" />
             </div>
@@ -499,16 +522,15 @@ export default function Home() {
               </section>
             ))}
           </div>
-          <div className="max-md:flex max-md:items-center max-md:justify-center max-md:gap-4 md:hidden">
-            <img className="h-10 w-auto max-md:hidden" alt="Enamad" src="/logo-fa.svg" />
-            <a referrerPolicy="origin" target="_blank" href="https://trustseal.enamad.ir/?id=724019&Code=UAVCoEDo85aZ0M7jYaKxEwzW2u8EAYoU"><img referrerPolicy="origin" className="h-10 w-auto" alt="Enamad Seal" src="https://trustseal.enamad.ir/logo.aspx?id=724019&Code=UAVCoEDo85aZ0M7jYaKxEwzW2u8EAYoU" /></a>
-          </div>
           <Separator className="mt-6 bg-white/10 md:mt-7 lg:mt-8" />
           <div className="mt-8 flex flex-col md:flex-row md:items-center md:justify-between md:mt-10 lg:mt-12 max-md:items-center max-md:gap-2">
             <p className="text-[10px] font-medium leading-relaxed text-white md:text-xs lg:text-sm max-md:text-center">
-              تهران، ایوانک، خیابان گل افشان جنوبی، کوچه قائم، پلاک ۴، مجتمع تجاری و مسکونی گل افشان، طبقه ۳، واحد ۴۰۱ | ۰۲۱-۴۴۲۳۱۷۹۷
+              تهران، خیابان بهارستان، بعد از معلمی، روبه‌روی پمپ بنزین ۱۲۵ بهارستان، مرکز فرهنگی کارستان بهارستان | ۰۲۱-۴۴۲۳۱۷۹۷
             </p>
-            <p className="text-[10px] font-normal leading-normal text-[#858385] md:text-xs lg:text-sm max-md:text-center">ساخته شده مطابق قوانین جمهوری اسلامی ایران | .Ravitoon Inc 2026</p>
+            <p className="text-[10px] font-normal leading-normal text-[#858385] md:text-xs lg:text-sm max-md:text-center">ساخته شده مطابق قوانین جمهوری اسلامی ایران | .Dustin Inc 2026</p>
+            <Link to="/panel" className="text-[10px] font-normal leading-normal text-white underline md:text-xs lg:text-sm max-md:text-center">
+              ورود به پنل ناشران
+            </Link>
           </div>
         </div>
       </footer>

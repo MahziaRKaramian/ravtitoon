@@ -9,6 +9,7 @@ import Blog from './pages/Blog.tsx';
 import FAQ from './pages/FAQ.tsx';
 import Download from './pages/Download.tsx';
 import Contact from './pages/Contact.tsx';
+import Panel from './pages/Panel.tsx';
 import './index.css';
 
 const router = createBrowserRouter([
@@ -21,6 +22,7 @@ const router = createBrowserRouter([
       { path: '/faq', element: <FAQ /> },
       { path: '/download', element: <Download /> },
       { path: '/contact', element: <Contact /> },
+      { path: '/panel', element: <Panel /> },
     ],
   },
 ]);
